@@ -53,12 +53,13 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productHtml;
 
+const addedMessageTimeouts = {};
 
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click', () => {
 
-      const {productId} = button.dataset;
+      const { productId } = button.dataset;
 
       let matchingMatch;
 
@@ -86,13 +87,30 @@ document.querySelectorAll('.js-add-to-cart')
       cart.forEach((item) => {
         carQuantity += item.quantity;
       });
-      
+
       document.querySelector('.js-cart-quantity').innerHTML = carQuantity;
-      
-      const addedMessage  = document.querySelector(`.js-added-to-cart-${productId}`);
+
+      const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
 
       addedMessage.classList.add('added-to-cart-visible');
-      
+
+      setTimeout(() => {
+        // Check if there's a previous timeout for this
+        // product. If there is, we should stop it.
+        const previousTimeoutId = addedMessageTimeouts[productId];
+        if (previousTimeoutId) {
+          clearTimeout(previousTimeoutId);
+        }
+
+        const timeoutId = setTimeout(() => {
+          addedMessage.classList.remove('added-to-cart-visible');
+        }, 2000);
+
+        // Save the timeoutId for this product
+        // so we can stop it later if we need to.
+        addedMessageTimeouts[productId] = timeoutId;
+      });
+
     });
   });
 
