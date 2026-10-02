@@ -1,4 +1,4 @@
-import { cart } from '../data/cart.js';
+import { cart, removeFromCart } from '../data/cart.js';
 import { products } from '../data/products.js';
 import {formatCurrency} from './utlis/money.js';
 
@@ -40,7 +40,7 @@ cart.forEach((cartItem) => {
           <span class="update-quantity-link link-primary">
             Update
           </span>
-          <span class="delete-quantity-link link-primary">
+          <span class="delete-quantity-link link-primary js-delete-link">
             Delete
           </span>
         </div>
@@ -68,7 +68,7 @@ cart.forEach((cartItem) => {
             class="delivery-option-input"
             name="delivery-option-${matchingProduct.id}">
           <div>
-            <div class="delivery-option-date">
+            <div class="delivery-option-date">  
               Wednesday, June 15
             </div>
             <div class="delivery-option-price">
@@ -96,3 +96,11 @@ cart.forEach((cartItem) => {
 });
 
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
+
+document.querySelectorAll('.js-delete-link')
+  .forEach((link) => {
+    link.addEventListener('click', () => {
+      const productId = link.dataset.productId;
+      removeFromCart(productId);
+    });
+  });
