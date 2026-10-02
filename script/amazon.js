@@ -69,7 +69,7 @@ function UpdateCartQuantity(productId) {
   document.querySelector('.js-cart-quantity').innerHTML = carQuantity;
 
   const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
-  
+
   addedMessage.classList.add('added-to-cart-visible');
 
   setTimeout(() => {
