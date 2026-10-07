@@ -1,6 +1,6 @@
-import { cart, addToCart } from "../data/cart.js";
+import { cart, addToCart, calculateCartQuantity } from "../data/cart.js";
 import { products } from "../data/products.js";
-import {formatCurrency} from './utlis/money.js';
+import { formatCurrency } from './utlis/money.js';
 
 let productHtml = '';
 
@@ -90,6 +90,8 @@ function UpdateCartQuantity(productId) {
     addedMessageTimeouts[productId] = timeoutId;
   });
 }
+
+calculateCartQuantity();
 
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
