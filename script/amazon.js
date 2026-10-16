@@ -58,14 +58,12 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productHtml;
 
+document.querySelector('.js-cart-quantity').innerHTML = calculateCartQuantity();
+
 const addedMessageTimeouts = {};
 
 function UpdateCartQuantity(productId) {
-  let carQuantity = 0;
-
-  cart.forEach((cartItem) => {
-    carQuantity += cartItem.quantity;
-  });
+  let carQuantity = calculateCartQuantity();
 
   document.querySelector('.js-cart-quantity').innerHTML = carQuantity;
 

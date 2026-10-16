@@ -2,10 +2,11 @@ import { cart, removeFromCart, calculateCartQuantity, updateQuantity, updateDeli
 import { products, getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utlis/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
+import { deliveryOptions, getDeliveryOption, calculateDeliveryDate } from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutHeader } from "./checkoutHeader.js";
 
-export function renderOrderSummary(){
+export function renderOrderSummary() {
   let cartSummaryHTML = '';
 
   cart.forEach((cartItem) => {
@@ -15,14 +16,10 @@ export function renderOrderSummary(){
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption = getDeliveryOption(deliveryOptionId); 
+    let deliveryOption = getDeliveryOption(deliveryOptionId);
 
-    const today = dayjs();
-      const deliveryDate = today.add(
-        deliveryOption.deliveryDays,
-        'days'
-      );
-      const dateString = deliveryDate.format('dddd, MMMM D');
+
+    const dateString = calculateDeliveryDate(deliveryOption);
 
 
     cartSummaryHTML += `
@@ -77,20 +74,15 @@ export function renderOrderSummary(){
     let html = '';
 
     deliveryOptions.forEach((deliveryOption) => {
-      const today = dayjs();
-      const deliveryDate = today.add(
-        deliveryOption.deliveryDays,
-        'days'
-      );
-      const dateString = deliveryDate.format('dddd, MMMM D');
+      const dateString = calculateDeliveryDate(deliveryOption);;
 
       const priceString = deliveryOption.priceCents === 0
         ? 'FREE'
         : `$${formatCurrency(deliveryOption.priceCents)} -`;
-      
+
       const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
-      html += 
+      html +=
         `
           <div class="delivery-option js-delivery-option"
             data-product-id="${matchingProduct.id}"
@@ -127,9 +119,8 @@ export function renderOrderSummary(){
         container.remove();
 
         renderPaymentSummary();
-
-        const cartQuantity = calculateCartQuantity();
-        document.querySelector('.js-return-to-home-link').innerHTML = `${cartQuantity} items`;
+        renderOrderSummary();
+        renderCheckoutHeader();
       });
     });
 
@@ -142,7 +133,7 @@ export function renderOrderSummary(){
         container.classList.add('is-editing-quantity');
 
       });
-    })
+    });
 
   function updateCartQuantity() {
     const cartQuantity = calculateCartQuantity();
@@ -162,18 +153,19 @@ export function renderOrderSummary(){
 
         const quantityInput = document.querySelector(`.js-quantity-input-${productId}`).value;
         const newQuantity = Number(quantityInput); //converts str to int
-
         updateQuantity(productId, newQuantity);
+        
+        renderCheckoutHeader();
+        renderPaymentSummary();
+        renderOrderSummary();
 
-        document.querySelector(`.js-quantity-label-${productId}`).innerHTML = newQuantity;
-        updateCartQuantity();
       });
     });
 
   document.querySelectorAll('.js-delivery-option')
     .forEach((element) => {
       element.addEventListener('click', () => {
-        const {productId, deliveryOptionId} = element.dataset; //short hand property
+        const { productId, deliveryOptionId } = element.dataset; //short hand property
         updateDeliveryOption(productId, deliveryOptionId);
         renderOrderSummary();
         renderPaymentSummary();
