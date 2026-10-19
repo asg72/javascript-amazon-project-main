@@ -1,3 +1,4 @@
+// Intgrated unit testing
 import { renderOrderSummary } from "../../script/checkout/orderSummary.js"
 import { loadFromStorage, cart } from "../../data/cart.js"
 
@@ -27,7 +28,10 @@ describe('test suite: renderOrderSummary', () => {
     loadFromStorage();
 
     renderOrderSummary();
+  });
 
+  afterEach(() => {
+    document.querySelector('.js-test-container').innerHTML = ``;
   });
 
   it('display the cart', () => {
@@ -43,7 +47,19 @@ describe('test suite: renderOrderSummary', () => {
       document.querySelector(`.js-product-quantity-${productId2}`).innerText
     ).toContain('Quantity: 1');
 
-    document.querySelector('.js-test-container').innerHTML = ``;
+    expect(
+      document.querySelector(`.js-product-name-${productId1}`).innerText
+    ).toEqual('Black and Gray Athletic Cotton Socks - 6 Pairs');
+
+    expect(
+      document.querySelector(`.js-product-name-${productId2}`).innerText
+    ).toEqual('Intermediate Size Basketball');
+    
+    expect(
+      document.querySelector(`.js-product-price`).innerText
+    ).toContain('$');
+
+
   });
 
   it('removes a product', () => {
@@ -57,9 +73,30 @@ describe('test suite: renderOrderSummary', () => {
     expect(
       document.querySelector(`.js-cart-item-container-${productId2}`)
     ).not.toEqual(null);
+    expect(
+      document.querySelector(`.js-product-name-${productId2}`).innerText
+    ).toEqual('Intermediate Size Basketball');
+
     expect(cart.length).toEqual(1);
     expect(cart[0].productId).toEqual(productId2);
-    document.querySelector('.js-test-container').innerHTML = ``;
+  });
+
+  it('Updating the delivery option', () => {
+    document.querySelector(`.js-delivery-options-${productId1}-3`).click();
+
+    expect(
+      document.querySelector(`.js-delivery-option-input-${productId1}-3`).checked
+    ).toEqual(true);
+
+    expect(cart.length).toEqual(2);
+    expect(cart[0].productId).toEqual(productId1);
+    expect(cart[0].deliveryOptionId).toEqual('3');
+    expect(
+      document.querySelector('.js-payment-summary-shipping').innerText
+    ).toContain('$14.98');
+    expect(
+      document.querySelector('.js-payment-summary-total').innerText
+    ).toContain('$63.50');
   });
 
 });
