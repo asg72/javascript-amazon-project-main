@@ -33,7 +33,7 @@ export function addToCart(productId) {
       matchingMatch = cartItem;
     }
   });
-
+ 
   if (matchingMatch) {
     matchingMatch.quantity += 1;
   } else {
