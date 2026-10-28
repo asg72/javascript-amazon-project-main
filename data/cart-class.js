@@ -115,3 +115,15 @@ const businessCart = new Cart('cart-business');
 
 // console.log(cart);
 // console.log(businessCart);
+
+export function loadCart(fun) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () => {
+    console.log('Load cart');
+    fun();
+  });
+
+  xhr.open('GET', 'https://supersimplebackend.dev/cart');
+  xhr.send();
+}
