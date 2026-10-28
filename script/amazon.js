@@ -1,12 +1,15 @@
 import { cart } from "../data/cart-class.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from './utlis/money.js';
 
-let productHtml = '';
+loadProducts(renderProductGrid);
 
-products.forEach((product) => {
+function renderProductGrid() {
+  let productHtml = '';
 
-  productHtml += `<div class="product-container">
+  products.forEach((product) => {
+
+    productHtml += `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
               src="${product.image}">
@@ -56,48 +59,49 @@ products.forEach((product) => {
             Add to Cart
           </button>
         </div>`;
-});
-
-document.querySelector('.js-products-grid').innerHTML = productHtml;
-
-document.querySelector('.js-cart-quantity').innerHTML = cart.calculateCartQuantity();
-
-const addedMessageTimeouts = {};
-
-function UpdateCartQuantity(productId) {
-  let carQuantity = cart.calculateCartQuantity();
-
-  document.querySelector('.js-cart-quantity').innerHTML = carQuantity;
-
-  const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
-
-  addedMessage.classList.add('added-to-cart-visible');
-
-  setTimeout(() => {
-    // Check if there's a previous timeout for this
-    // product. If there is, we should stop it.
-    const previousTimeoutId = addedMessageTimeouts[productId];
-    if (previousTimeoutId) {
-      clearTimeout(previousTimeoutId);
-    }
-
-    const timeoutId = setTimeout(() => {
-      addedMessage.classList.remove('added-to-cart-visible');
-    }, 2000);
-
-    // Save the timeoutId for this product
-    // so we can stop it later if we need to.
-    addedMessageTimeouts[productId] = timeoutId;
   });
-}
 
-cart.calculateCartQuantity();
+  document.querySelector('.js-products-grid').innerHTML = productHtml;
 
-document.querySelectorAll('.js-add-to-cart')
-  .forEach((button) => {
-    button.addEventListener('click', () => {
-      const { productId } = button.dataset;
-      cart.addToCart(productId);
-      UpdateCartQuantity(productId);
+  document.querySelector('.js-cart-quantity').innerHTML = cart.calculateCartQuantity();
+
+  const addedMessageTimeouts = {};
+
+  function UpdateCartQuantity(productId) {
+    let carQuantity = cart.calculateCartQuantity();
+
+    document.querySelector('.js-cart-quantity').innerHTML = carQuantity;
+
+    const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
+
+    addedMessage.classList.add('added-to-cart-visible');
+
+    setTimeout(() => {
+      // Check if there's a previous timeout for this
+      // product. If there is, we should stop it.
+      const previousTimeoutId = addedMessageTimeouts[productId];
+      if (previousTimeoutId) {
+        clearTimeout(previousTimeoutId);
+      }
+
+      const timeoutId = setTimeout(() => {
+        addedMessage.classList.remove('added-to-cart-visible');
+      }, 2000);
+
+      // Save the timeoutId for this product
+      // so we can stop it later if we need to.
+      addedMessageTimeouts[productId] = timeoutId;
     });
-  });
+  }
+
+  cart.calculateCartQuantity();
+
+  document.querySelectorAll('.js-add-to-cart')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const { productId } = button.dataset;
+        cart.addToCart(productId);
+        UpdateCartQuantity(productId);
+      });
+    });
+}
