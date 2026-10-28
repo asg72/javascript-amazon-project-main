@@ -1,7 +1,6 @@
-import { cart, removeFromCart, calculateCartQuantity, updateQuantity, updateDeliveryOption } from '../../data/cart.js';
+import { cart } from '../../data/cart-class.js';
 import { products, getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utlis/money.js';
-import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions, getDeliveryOption, calculateDeliveryDate } from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckoutHeader } from "./checkoutHeader.js";
@@ -9,7 +8,7 @@ import { renderCheckoutHeader } from "./checkoutHeader.js";
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
 
-  cart.forEach((cartItem) => {
+  cart.cartItem.forEach((cartItem) => {
     const productId = cartItem.productId;
 
     let matchingProduct = getProduct(productId);
@@ -113,7 +112,7 @@ export function renderOrderSummary() {
     .forEach((link) => {
       link.addEventListener('click', () => {
         const productId = link.dataset.productId;
-        removeFromCart(productId);
+        cart.removeFromCart(productId);
 
         const container = document.querySelector(`.js-cart-item-container-${productId}`);
 
@@ -121,7 +120,7 @@ export function renderOrderSummary() {
 
         renderPaymentSummary();
         renderOrderSummary();
-        // renderCheckoutHeader();
+        renderCheckoutHeader();
       });
     });
 
@@ -137,7 +136,7 @@ export function renderOrderSummary() {
     });
 
   function updateCartQuantity() {
-    const cartQuantity = calculateCartQuantity();
+    const cartQuantity = cart.calculateCartQuantity();
     document.querySelector('.js-return-to-home-link')
       .innerHTML = `${cartQuantity} items`;
   }
@@ -154,7 +153,7 @@ export function renderOrderSummary() {
 
         const quantityInput = document.querySelector(`.js-quantity-input-${productId}`).value;
         const newQuantity = Number(quantityInput); //converts str to int
-        updateQuantity(productId, newQuantity);
+        cart.updateQuantity(productId, newQuantity);
         
         renderCheckoutHeader();
         renderPaymentSummary();
@@ -167,7 +166,7 @@ export function renderOrderSummary() {
     .forEach((element) => {
       element.addEventListener('click', () => {
         const { productId, deliveryOptionId } = element.dataset; //short hand property
-        updateDeliveryOption(productId, deliveryOptionId);
+        cart.updateDeliveryOption(productId, deliveryOptionId);
         renderOrderSummary();
         renderPaymentSummary();
       })
