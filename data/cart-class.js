@@ -108,6 +108,8 @@ class Cart {
 
     this.saveToStorage();
   }
+
+
 };
 
 export const cart = new Cart('cart-oop');
@@ -115,6 +117,13 @@ const businessCart = new Cart('cart-business');
 
 // console.log(cart);
 // console.log(businessCart);
+
+export async function loadCartFetch(){
+  const response = await fetch('https://supersimplebackend.dev/cart');
+  const text = await response.text();
+  console.log(text);
+  return text;
+}
 
 export function loadCart(fun) {
   const xhr = new XMLHttpRequest();
