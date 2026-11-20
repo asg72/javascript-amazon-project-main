@@ -20,8 +20,12 @@ export function renderOrderSummary() {
 
     const dateString = calculateDeliveryDate(deliveryOption);
 
-
+    if (!matchingProduct) {
+      console.warn(`Product not found for ID: ${productId}`);
+      return; // Skip this iteration if the product is missing
+    }
     cartSummaryHTML += `
+    
     <div class="cart-item-container js-cart-item-container js-cart-item-container-${matchingProduct.id}">
       <div class="delivery-date">
         Delivery date: ${dateString}
@@ -154,7 +158,7 @@ export function renderOrderSummary() {
         const quantityInput = document.querySelector(`.js-quantity-input-${productId}`).value;
         const newQuantity = Number(quantityInput); //converts str to int
         cart.updateQuantity(productId, newQuantity);
-        
+
         renderCheckoutHeader();
         renderPaymentSummary();
         renderOrderSummary();

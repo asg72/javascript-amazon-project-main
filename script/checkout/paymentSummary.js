@@ -21,7 +21,7 @@ export function renderPaymentSummary() {
   const taxCents = totalBeforeTaxCents * 0.1;
   const totalCents = totalBeforeTaxCents + taxCents;
   const cartQuantity = cart.calculateCartQuantity();
-  
+
   const paymentSummaryHTML = `
     <div class="payment-summary-title">
       Order Summary
@@ -73,18 +73,23 @@ export function renderPaymentSummary() {
 
   document.querySelector('.js-place-order')
     .addEventListener('click', async () => {
-      const response = await fetch('https://supersimplebackend.dev/orders', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          cart: cart.cartItem
-        })
-      });
+      try {
+        const response = await fetch('https://supersimplebackend.dev/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            cart: cart.cartItem
+          })
+        });
 
-      const order = await response.json();
-      addOrder(order);
+        const order = await response.json();
+        addOrder(order);
+      } catch (error) {
+        console.log('Unexpected error. Try again later.')
+      }
+
 
       window.location.href = 'orders.html';
     });

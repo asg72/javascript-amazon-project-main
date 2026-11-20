@@ -13,6 +13,10 @@ async function loadPage() {
     await loadProductsFetch();
 
     await loadCartFetch();
+    // Promise.all([
+    //   loadProductsFetch(),
+    //   loadCartFetch()
+    // ]);
 
   } catch (error) {
     console.log('Unexpected error. Please try again later.');
@@ -22,6 +26,7 @@ async function loadPage() {
   renderOrderSummary();
   renderPaymentSummary();
 }
+
 loadPage();
 
 /*
