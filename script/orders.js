@@ -2,7 +2,7 @@ import { orders } from "../data/orders.js";
 import { getProduct, loadProductsFetch } from "../data/products.js";
 import { formatCurrency } from "./utlis/money.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-
+import { cart } from "../data/cart-class.js";
 
 
 function loadOrderPage() {
@@ -41,7 +41,7 @@ function loadOrderPage() {
     `;
   });
 
-  document.querySelector('.js-orders-gird').innerHTML = orderHTML;
+  document.querySelector('.js-orders-grid').innerHTML = orderHTML;
 }
 
 
@@ -65,9 +65,9 @@ function renderProductsList(order) {
             <div class="product-quantity">
               Quantity: ${productDetails.quantity}
             </div>
-            <button class="buy-again-button button-primary">
+            <button class="buy-again-button button-primary js-buy-again" data-product-id="${productDetails.productId}">
               <img class="buy-again-icon" src="images/icons/buy-again.png">
-              <span class="buy-again-message">Buy it again</span>
+              <span class="buy-again-message js-buy-again-message">Buy it again</span>
             </button>
           </div>
               
@@ -84,9 +84,30 @@ function renderProductsList(order) {
   return productsListHTML;
 }
 
-async function loadPage(){
+
+function setupBuyAgainListeners() {
+  document.querySelectorAll('.js-buy-again')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        // const {productId} = button.dataset.productId;
+        const { productId } = button.dataset;
+        cart.addToCart(productId);
+
+        button.innerHTML = 'Added';
+
+        setTimeout(() => {
+          messageElement.innerHTML = `
+          <img class="buy-again-icon" src="images/icons/buy-again.png">
+          <span class="buy-again-message js-buy-again-message">Buy it again</span>`;
+        }, 1000);
+      })
+    });
+}
+
+async function loadPage() {
   await loadProductsFetch();
   loadOrderPage();
+  setupBuyAgainListeners();
 }
 
 loadPage();
