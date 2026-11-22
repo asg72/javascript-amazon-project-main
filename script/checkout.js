@@ -3,6 +3,7 @@ import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 import { loadProducts, loadProductsFetch } from "../data/products.js";
 import { loadCart, loadCartFetch } from "../data/cart-class.js";
+import { orders } from "../data/orders.js";
 // import '../data/backend-practice.js'
 
 
@@ -25,6 +26,8 @@ async function loadPage() {
 }
 
 loadPage();
+
+console.log(orders);
 
 /*
 Promise.all([

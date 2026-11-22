@@ -2,7 +2,7 @@ import { cart } from "../../data/cart-class.js";
 import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import { formatCurrency } from '../utlis/money.js';
-import { addOrder } from "../../data/orders.js";
+import { addOrder, orders } from "../../data/orders.js";
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -86,6 +86,7 @@ export function renderPaymentSummary() {
 
         const order = await response.json();
         addOrder(order);
+        console.log(order);
       } catch (error) {
         console.log('Unexpected error. Try again later.')
       }
@@ -94,3 +95,4 @@ export function renderPaymentSummary() {
       window.location.href = 'orders.html';
     });
 }
+
