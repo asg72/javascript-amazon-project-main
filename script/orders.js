@@ -1,4 +1,4 @@
-import { orders } from "../data/orders.js";
+import { orders} from "../data/orders.js";
 import { getProduct, loadProductsFetch } from "../data/products.js";
 import { formatCurrency } from "./utlis/money.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
@@ -9,8 +9,6 @@ function loadOrderPage() {
 
   let orderHTML = "";
 
-  console.log('Orders object:', orders);
-  console.log('Products property:', orders?.products);
 
   orders.forEach((order) => {
     orderHTML += `
