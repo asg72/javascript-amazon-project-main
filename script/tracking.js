@@ -1,5 +1,5 @@
 import { getProduct, loadProductsFetch } from "../data/products.js";
-import { orders,getOrder } from "../data/orders.js";
+import { orders, getOrder } from "../data/orders.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 
