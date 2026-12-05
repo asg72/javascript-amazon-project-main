@@ -16,9 +16,19 @@ function renderProductGrid() {
   // filter the products that match the search.
   if (search) {
     filteredProducts = products.filter((product) => {
-      return product.name.toLowerCase().includes(search.toLowerCase());
+
+      let matchinKeyword = false;
+
+      product.keywords.forEach((word) => {
+        if (word === search) {
+          matchinKeyword = true;
+        }
+      });
+
+      return product.name.toLowerCase().includes(search.toLowerCase()) || matchinKeyword;
     });
   }
+
 
   filteredProducts.forEach((product) => {
     productHtml += `<div class="product-container">
